@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/fretchord-dev/sw.js', { scope: '/fretchord-dev/' })})}
