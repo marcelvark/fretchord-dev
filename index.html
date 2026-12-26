@@ -194,7 +194,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-26 09:26:49</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-26 09:44:26</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="xmark" label="Close Fretchord home"></wa-icon>
@@ -214,7 +214,8 @@
 				</div>
 			</div>
 			<div class="group">
-				<wa-button @click="finderCMajor = !finderCMajor" :aria-pressed="finderCMajor"
+				<wa-button x-show="settings.scale !== 'Major' || scaleKey !== 'C'"
+					@click="finderCMajor = !finderCMajor" :aria-pressed="finderCMajor"
 					:aria-label="finderCMajor ? 'Show selected scale reference notes' : 'Show C Major reference notes'"
 					:title="finderCMajor ? 'Show selected scale reference notes' : 'Show C Major reference notes'"
 					size="m" variant="neutral" appearance="plain">
@@ -332,13 +333,14 @@
 					<strong><span x-text="tuningOptions.length"></span> tunings</strong>.
 				</li>
 				<li>
-					Can be used in both <strong>landscape and portrait</strong> mode.
-				</li>
-				<li>
 					<strong>Find chords and scales</strong> based on selected notes.
 					Discover alternative shapes for chords.
 				</li>
 				<li><strong>Compare scales visually</strong>, and see which notes and chords overlap.</li>
+				<li>
+					Has two 
+					Can be used in both <strong>landscape and portrait</strong> mode.
+				</li>
 				<li>Also includes a <strong>left-handed</strong> fretboard view.</li>
 			</ul>
 		</p>
