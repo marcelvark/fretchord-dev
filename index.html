@@ -6,7 +6,7 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-Cn_Su7Xl.js"></script>
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-XtCCbAa-.js"></script>
   <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-CebsZ1oK.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)">
@@ -206,7 +206,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-26 23:00</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-26 23:14</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="xmark" label="Close Fretchord home"></wa-icon>
@@ -346,6 +346,13 @@
 				<wa-button @click="toggleSound()" :title="soundMuted ? 'Unmute sound' : 'Mute sound'" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="soundIcon" :class="{ 'off': soundMuted }"
 						:label="soundMuted ? 'Unmute sound' : 'Mute sound'"></wa-icon>
+				</wa-button>
+				<wa-button @click="toggleSympatheticResonance()"
+					:aria-pressed="settings.sympatheticResonance"
+					:title="settings.sympatheticResonance ? 'Disable sympathetic resonance' : 'Enable sympathetic resonance'"
+					size="m" variant="neutral" appearance="plain">
+					<wa-icon name="wave-square" :class="{ off: !settings.sympatheticResonance }"
+						:label="settings.sympatheticResonance ? 'Disable sympathetic resonance' : 'Enable sympathetic resonance'"></wa-icon>
 				</wa-button>
 				<wa-button @click="toolbar = 'tunings'" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="guitar" label="Select tuning"></wa-icon>
