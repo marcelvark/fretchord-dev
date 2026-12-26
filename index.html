@@ -6,8 +6,8 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-DidlJ7H6.js"></script>
-  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-B61nD17O.css">
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-CQnIlEdV.js"></script>
+  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-BRqSAsZj.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)">
 
@@ -194,7 +194,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-25 21:42:32</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-26 09:18:12</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="xmark" label="Close Fretchord home"></wa-icon>
@@ -214,6 +214,12 @@
 				</div>
 			</div>
 			<div class="group">
+				<wa-button @click="finderCMajor = !finderCMajor" :aria-pressed="finderCMajor"
+					:aria-label="finderCMajor ? 'Show selected scale reference notes' : 'Show C Major reference notes'"
+					:title="finderCMajor ? 'Show selected scale reference notes' : 'Show C Major reference notes'"
+					size="m" variant="neutral" appearance="plain">
+					<wa-icon name="keyboard" :class="{ off: !finderCMajor }"></wa-icon>
+				</wa-button>
 				<wa-button x-show="findingScales" :disabled="!activeFinderScale" @click="applyFinderScale()"
 					aria-label="Set selected scale" title="Set selected scale" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="square-check"></wa-icon>
@@ -263,7 +269,7 @@
 			<section id="finder-scales" x-show="findingScales" aria-label="Matching scales" style="display: none">
 				<template x-for="scale in finderScales" :key="`${scale.key}:${scale.scale}`">
 					<button type="button" class="scale-result"
-						:class="{ selected: activeFinderScale?.key === scale.key && activeFinderScale?.scale === scale.scale }"
+						:class="{ selected: activeFinderScale?.key === scale.key && activeFinderScale?.scale === scale.scale, equivalent: isEquivalentFinderScale(scale) }"
 						:aria-pressed="activeFinderScale?.key === scale.key && activeFinderScale?.scale === scale.scale"
 						@click="toggleFinderScale(scale)"
 						x-text="`${scale.key} ${scale.scale}`"></button>
