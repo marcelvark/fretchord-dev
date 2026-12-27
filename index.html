@@ -6,8 +6,8 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-DmCfofqx.js"></script>
-  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-CebsZ1oK.css">
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-CNAe83YS.js"></script>
+  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-CWn5hgZV.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)">
 
@@ -109,6 +109,9 @@
 							@keydown.space="if (!$event.repeat && scale === settings.scale) previewScale()"></wa-radio>
 					</template>
 					</wa-radio-group>
+					<wa-button aria-label="Scale information" title="Scale information (coming soon)" size="m" variant="neutral" appearance="plain">
+						<wa-icon name="circle-info"></wa-icon>
+					</wa-button>
 				</div>
 			</div>
 			<div class="group">
@@ -166,6 +169,9 @@
 								@keydown.space="if (!$event.repeat && scale === comparison.scale) previewComparison()"></wa-radio>
 						</template>
 					</wa-radio-group>
+					<wa-button aria-label="Scale information" title="Scale information (coming soon)" size="m" variant="neutral" appearance="plain">
+						<wa-icon name="circle-info"></wa-icon>
+					</wa-button>
 				</div>
 			</div>
 			<div class="group">
@@ -206,7 +212,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-27 16:53</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-27 21:34</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon name="xmark" label="Close Fretchord home"></wa-icon>
