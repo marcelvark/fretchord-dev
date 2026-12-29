@@ -6,7 +6,7 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-D1JYBQLU.js"></script>
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-BgrBNUJN.js"></script>
   <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-NDIGm4EA.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)"
@@ -220,7 +220,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-29 12:36</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-29 14:05</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.xmark" label="Close Fretchord home"></wa-icon>
@@ -456,9 +456,9 @@
 					<wa-icon slot="start" :src="icons.circleHalfStroke"></wa-icon>
 					Compare two different scales
 				</wa-button>
-				<wa-button @click="resetHelpDialogs()" size="m" variant="neutral" appearance="plain">
+				<wa-button @click="$refs.howToDialog.open = true" size="m" variant="neutral" appearance="plain">
 					<wa-icon slot="start" :src="icons.circleQuestion"></wa-icon>
-					Show how-to dialogs
+					Configure How-to dialogs
 				</wa-button>
 			</div>
 			<div class="group">
@@ -527,9 +527,14 @@
 
 	<wa-dialog x-ref="howToDialog" class="help-dialog" label="How-to dialogs" without-header>
 		<div tabindex="-1" autofocus>
-			How-to dialogs will be shown (again) on all pages. You can either dismiss (Got it), or close them.
+			<p>
+				Show How-to dialogs on all pages? 
+				You can either dismiss (Got it), or close them.
+				Or dismiss all dialogs right here.
+			</p>
 		</div>
-		<wa-button slot="footer" data-dialog="close">Got it</wa-button>
+		<wa-button slot="footer" data-dialog="close" @click="dismissAllHelpDialogs()">Dismiss all</wa-button>
+		<wa-button slot="footer" data-dialog="close" @click="resetHelpDialogs()">OK</wa-button>
 	</wa-dialog>
 
 	<template x-if="activeChordDragPreview">
