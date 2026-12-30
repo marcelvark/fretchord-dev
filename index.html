@@ -6,8 +6,8 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-DA5s0upi.js"></script>
-  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-DrIP8lXL.css">
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-CoElRixa.js"></script>
+  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-DyAc6PGY.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)"
 	@keydown.escape.window="cancelChordPointer()" @blur.window="finishChordPointer()">
@@ -44,12 +44,12 @@
 				</wa-radio-group>
 				<wa-button class="mychords-toggle" @click="openMychords()"
 					:aria-pressed="toolbar === 'mychords'"
-					:aria-label="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
-					:title="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
+					:aria-label="mychordsButtonLabel"
+					:title="mychordsButtonLabel"
 					size="m" variant="neutral" appearance="plain">
 					<span class="mychords-icon">
 						<wa-icon :src="icons.list"></wa-icon>
-						<wa-badge pill aria-hidden="true" x-text="mychordsIds.length"></wa-badge>
+						<wa-badge pill aria-hidden="true" x-text="mychordsCount"></wa-badge>
 					</span>
 				</wa-button>
 			</div>
@@ -220,7 +220,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-29 23:04</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-30 11:26</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.xmark" label="Close Fretchord home"></wa-icon>
@@ -264,7 +264,7 @@
 			aria-label="My chords" style="display: none">
 			<span class="title">My chords</span>
 			<div class="group">
-				<wa-button @click="saveMychordsIds([])" :disabled="mychordsIds.length === 0"
+				<wa-button @click="saveMychordsIds([])" :disabled="mychordsIds.length === 0 && mychordsError !== 'damaged'"
 					aria-label="Clear My chords" title="Clear My chords"
 					size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.trash" aria-hidden="true"></wa-icon>
@@ -305,12 +305,12 @@
 				</wa-radio-group>
 				<wa-button class="mychords-toggle" @click="openMychords()"
 					:aria-pressed="toolbar === 'mychords'"
-					:aria-label="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
-					:title="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
+					:aria-label="mychordsButtonLabel"
+					:title="mychordsButtonLabel"
 					size="m" variant="neutral" appearance="plain">
 					<span class="mychords-icon">
 						<wa-icon :src="icons.list"></wa-icon>
-						<wa-badge pill aria-hidden="true" x-text="mychordsIds.length"></wa-badge>
+						<wa-badge pill aria-hidden="true" x-text="mychordsCount"></wa-badge>
 					</span>
 				</wa-button>
 			</div>
@@ -336,12 +336,12 @@
 					</wa-radio-group>
 					<wa-button class="mychords-toggle" @click="openMychords()"
 						:aria-pressed="toolbar === 'mychords'"
-						:aria-label="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
-						:title="`Open My chords (${mychordsIds.length} ${mychordsIds.length === 1 ? 'chord' : 'chords'})`"
+						:aria-label="mychordsButtonLabel"
+						:title="mychordsButtonLabel"
 						size="m" variant="neutral" appearance="plain">
 						<span class="mychords-icon">
 							<wa-icon :src="icons.list"></wa-icon>
-							<wa-badge pill aria-hidden="true" x-text="mychordsIds.length"></wa-badge>
+							<wa-badge pill aria-hidden="true" x-text="mychordsCount"></wa-badge>
 						</span>
 					</wa-button>
 				</div>
@@ -356,6 +356,8 @@
 			</nav>
 			<div class="chord-area" x-show="!findingScales">
 				<section id="chords">
+					<p class="storage-error" role="alert" x-show="toolbar === 'mychords' && mychordsError"
+						x-text="mychordsErrorMessage" style="display: none"></p>
 					<div class="chord-list"
 						:role="findingScales ? null : comparingScales ? 'group' : 'radiogroup'"
 						:aria-label="toolbar === 'mychords' ? 'My chords' : findingScales ? null : toolbar === 'chordfinder' ? 'Chords matching selected notes' : comparingScales ? 'Chords for both scales' : 'Chords for the selected scale'">
@@ -381,7 +383,7 @@
 								@touchend="endChordTouch($event)"
 								@touchcancel="cancelChordTouch()"
 								@contextmenu="if (touchChordDrag) $event.preventDefault()"
-								@click="if (!suppressChordClick) toggleChord(chord)"
+								@click="clickChord(chord)"
 								@keydown="handleChordKeydown($event, chord.name)"
 							>
 								<span class="name"><span x-text="chord.root"></span><span class="type" x-text="chord.type"></span></span>
