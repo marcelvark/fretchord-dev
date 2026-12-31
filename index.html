@@ -6,8 +6,8 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-B1vhGMjq.js"></script>
-  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-BhqCYlon.css">
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-DJBNdu0N.js"></script>
+  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-DdguqCSA.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme; document.documentElement.classList.toggle('layout-portrait', isPortrait); document.documentElement.classList.toggle('layout-landscape', !isPortrait)"
 	@keydown.escape.window="cancelChordPointer()" @blur.window="finishChordPointer()">
@@ -213,14 +213,14 @@
 					<wa-icon :src="icons.handPointRight" :class="{ off: !settings.leftHanded }"
 						:label="settings.leftHanded ? 'Disable left-handed view' : 'Enable left-handed view'"></wa-icon>
 				</wa-button>
-				<wa-button @click="toolbar = 'home'" size="m" variant="neutral" appearance="plain">
+				<wa-button @click="closeTuning()" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.xmark" label="Close tuning selection"></wa-icon>
 				</wa-button>
 			</div>
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-31 14:16</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-31 14:41</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.xmark" label="Close Fretchord home"></wa-icon>
@@ -442,6 +442,21 @@
 					</div>
 				</section>
 			</section>
+			<nav class="quick-controls" aria-label="Quick controls">
+				<wa-button @click="fretboardVisible = !fretboardVisible"
+					:title="fretboardVisible ? 'Hide fretboard' : 'Show fretboard'"
+					size="m" variant="neutral" appearance="plain">
+					<wa-icon :src="icons.hand" :class="{ off: !fretboardVisible }"
+						:label="fretboardVisible ? 'Hide fretboard' : 'Show fretboard'"></wa-icon>
+				</wa-button>
+				<wa-button @click="toggleSound()" :title="soundMuted ? 'Unmute sound' : 'Mute sound'" size="m" variant="neutral" appearance="plain">
+					<wa-icon :src="icons.sound" :class="{ 'off': soundMuted }"
+						:label="soundMuted ? 'Unmute sound' : 'Mute sound'"></wa-icon>
+				</wa-button>
+				<wa-button @click="openTuning()" size="m" variant="neutral" appearance="plain">
+					<wa-icon :src="icons.guitar" label="Select tuning"></wa-icon>
+				</wa-button>
+			</nav>
 		</main>
 		
 		<main class="home-page" x-show="toolbar === 'home'" style="display: none">
@@ -478,7 +493,7 @@
 					<wa-icon :src="icons.sound" :class="{ 'off': soundMuted }"
 						:label="soundMuted ? 'Unmute sound' : 'Mute sound'"></wa-icon>
 				</wa-button>
-				<wa-button @click="toolbar = 'tunings'" size="m" variant="neutral" appearance="plain">
+				<wa-button @click="openTuning()" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.guitar" label="Select tuning"></wa-icon>
 				</wa-button>
 			</div>
