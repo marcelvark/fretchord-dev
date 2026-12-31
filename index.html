@@ -6,8 +6,8 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/fretchord-dev/favicon.svg" type="image/svg+xml">
 	<title>Fretchord</title>
-  <script type="module" crossorigin src="/fretchord-dev/assets/index-DqzbEjl_.js"></script>
-  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-3veEU57N.css">
+  <script type="module" crossorigin src="/fretchord-dev/assets/index-BN8KfY6o.js"></script>
+  <link rel="stylesheet" crossorigin href="/fretchord-dev/assets/index-DujtbB7r.css">
 <link rel="manifest" href="/fretchord-dev/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/fretchord-dev/registerSW.js"></script></head>
 <body x-data="data" x-effect="document.documentElement.dataset.theme = settings.theme"
 	@keydown.escape.window="cancelChordPointer()" @blur.window="finishChordPointer()">
@@ -176,7 +176,7 @@
 		</nav>
 
 		<nav class="home" x-show="toolbar === 'home'" style="display: none">
-			<span class="title">Fretchord <span class="build-label">Build 2026-12-31 16:39</span></span>
+			<span class="title">Fretchord <span class="build-label">Build 2026-12-31 18:13</span></span>
 			<div class="group">
 				<wa-button @click="toolbar = 'explore'" size="m" variant="neutral" appearance="plain">
 					<wa-icon :src="icons.xmark" label="Close Fretchord home"></wa-icon>
@@ -398,92 +398,9 @@
 					<wa-icon slot="start" :src="icons.circleHalfStroke"></wa-icon>
 					Compare two different scales
 				</wa-button>
-				<wa-button @click="$refs.howToDialog.open = true" size="m" variant="neutral" appearance="plain">
-					<wa-icon slot="start" :src="icons.circleQuestion"></wa-icon>
-					Configure How-to dialogs
-				</wa-button>
-			</div>
-			<div class="group">
-				<wa-button @click="fretboardVisible = !fretboardVisible"
-					:title="fretboardVisible ? 'Hide fretboard' : 'Show fretboard'"
-					size="m" variant="neutral" appearance="plain">
-					<wa-icon :src="icons.hand" :class="{ off: !fretboardVisible }"
-						:label="fretboardVisible ? 'Hide fretboard' : 'Show fretboard'"></wa-icon>
-				</wa-button>
-				<wa-button @click="toggleSound()" :title="soundMuted ? 'Unmute sound' : 'Mute sound'" size="m" variant="neutral" appearance="plain">
-					<wa-icon :src="icons.sound" :class="{ 'off': soundMuted }"
-						:label="soundMuted ? 'Unmute sound' : 'Mute sound'"></wa-icon>
-				</wa-button>
-				<wa-button @click="openTuning()" size="m" variant="neutral" appearance="plain">
-					<wa-icon :src="icons.guitar" label="Select tuning"></wa-icon>
-				</wa-button>
 			</div>
 		</main>
 	</section>
-
-	<wa-dialog x-ref="explorerDialog" class="help-dialog" label="Explore scales">
-		<div>
-			<p>
-				<strong>Click chord diagrams</strong> once to display its notes on the fretboard.
-				Clicking it again will display its notes all over the fretboard,
-				or unselect the chord.
-			</p>
-			<p>
-				<strong>Press and hold</strong> a chord diagram, 
-				then drag it onto the appearing <wa-icon :src="icons.plus" label="plus"></wa-icon> icon,
-				to add it to My chords (<wa-icon :src="icons.list" label="list"></wa-icon>).
-				Once added, dragging onto the <wa-icon :src="icons.minus" label="minus"></wa-icon> will remove it again.
-			</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('explorerDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="myChordsDialog" class="help-dialog" label="My chords">
-		<div tabindex="-1" autofocus>
-			<p>Placeholder text.</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('myChordsDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="keyScaleDialog" class="help-dialog" label="Select key and scale">
-		<div tabindex="-1" autofocus>
-			<p>Placeholder text.</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('keyScaleDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="comparisonDialog" class="help-dialog" label="Compare scales">
-		<div tabindex="-1" autofocus>
-			<p>Placeholder text.</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('comparisonDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="finderDialog" class="help-dialog" label="Find chords and scales">
-		<div tabindex="-1" autofocus>
-			<p>Placeholder text.</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('finderDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="tuningDialog" class="help-dialog" label="Ukulele settings">
-		<div tabindex="-1" autofocus>
-			<p>Placeholder text.</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissHelpDialog('tuningDialog')">Got it</wa-button>
-	</wa-dialog>
-
-	<wa-dialog x-ref="howToDialog" class="help-dialog" label="How-to dialogs" without-header>
-		<div tabindex="-1" autofocus>
-			<p>
-				Show How-to dialogs on all pages? 
-				You can either dismiss (Got it), or close them.
-				Or dismiss all dialogs right here.
-			</p>
-		</div>
-		<wa-button slot="footer" data-dialog="close" @click="dismissAllHelpDialogs()">Dismiss all</wa-button>
-		<wa-button slot="footer" data-dialog="close" @click="resetHelpDialogs()">OK</wa-button>
-	</wa-dialog>
 
 	<template x-if="activeChordDragPreview">
 		<div class="chord-drag-preview" aria-hidden="true"
